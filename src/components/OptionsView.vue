@@ -9,7 +9,7 @@ import TimelineItem from './TimelineItem.vue'
   <section class="dayhead">
     <div class="overline"><span class="day-no">갈만한 곳</span><span>할 게 없을 때</span></div>
     <h2>시간 남으면 가 볼 곳</h2>
-    <p class="note food-lead">이번 여행은 맛있는 거 먹으면서 어슬렁거리는 게 중심이라 일정에서 뺀 곳들이에요. 카드 위의 때를 보고, 내키면 골라 가요.</p>
+    <p class="note food-lead">먹는 일정 사이에 넣지 않은 곳들이에요. 카드 위의 때를 보고, 시간이 남으면 골라 가요.</p>
   </section>
   <ol class="tl">
     <TimelineItem v-for="item in OPTIONS" :key="item.title" :item="item" />

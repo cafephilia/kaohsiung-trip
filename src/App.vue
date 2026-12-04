@@ -128,7 +128,7 @@ onBeforeUnmount(() => {
         <span>2026.12.10 – 12.13 · 2명</span>
       </div>
       <h1>가오슝</h1>
-      <p class="hero-sub">맛있는 거 먹으면서 어슬렁, 3박 4일</p>
+      <p class="hero-sub">여기저기 먹으러 다니는 식도락 3박 4일</p>
       <div class="hero-flights">
         <div v-for="f in FLIGHTS" :key="f.code" class="hero-flight">
           <span class="hf-code">{{ f.code }}</span>
