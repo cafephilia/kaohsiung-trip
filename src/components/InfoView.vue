@@ -50,29 +50,42 @@ const openBaggage = inject(openBaggageKey, () => {})
 
   <div class="sec">
     <h3>항공권 · 트립닷컴 항공+호텔</h3>
-    <div v-for="f in FLIGHTS" :key="f.code" class="pass">
-      <div class="main">
-        <div class="legs">
-          <div>
-            <div class="city">{{ f.from.city }}</div>
-            <div class="apt">{{ f.from.code }}</div>
-            <div class="tm">{{ f.from.time }}</div>
+    <template v-for="f in FLIGHTS" :key="f.code">
+      <div class="pass">
+        <div class="main">
+          <div class="legs">
+            <div>
+              <div class="city">{{ f.from.city }}</div>
+              <div class="apt">{{ f.from.code }}</div>
+              <div class="tm">{{ f.from.time }}</div>
+            </div>
+            <div class="mid">{{ f.duration }}<br>──✈</div>
+            <div class="r">
+              <div class="city">{{ f.to.city }}</div>
+              <div class="apt">{{ f.to.code }}</div>
+              <div class="tm">{{ f.to.time }}</div>
+            </div>
           </div>
-          <div class="mid">{{ f.duration }}<br>──✈</div>
-          <div class="r">
-            <div class="city">{{ f.to.city }}</div>
-            <div class="apt">{{ f.to.code }}</div>
-            <div class="tm">{{ f.to.time }}</div>
-          </div>
+          <div class="meta"><span v-for="m in f.meta" :key="m">{{ m }}</span></div>
         </div>
-        <div class="meta"><span v-for="m in f.meta" :key="m">{{ m }}</span></div>
+        <div class="stub">
+          <div class="d">{{ f.dir }}</div>
+          <div class="code">{{ f.code }}</div>
+          <div class="d">{{ f.date }}</div>
+        </div>
       </div>
-      <div class="stub">
-        <div class="d">{{ f.dir }}</div>
-        <div class="code">{{ f.code }}</div>
-        <div class="d">{{ f.date }}</div>
+      <div v-if="f.facts" class="box flight-info">
+        <h4>{{ f.code }} 체크인 · 탑승 <span class="sub-zh">{{ f.from.code === 'GMP' ? '한국 시각' : '대만 시각' }}</span></h4>
+        <dl class="facts wide">
+          <template v-for="[label, value] in f.facts" :key="label">
+            <dt>{{ label }}</dt><dd>{{ value }}</dd>
+          </template>
+        </dl>
+        <ul v-if="f.tips" class="tip flight-tips">
+          <li v-for="t in f.tips" :key="t">{{ t }}</li>
+        </ul>
       </div>
-    </div>
+    </template>
     <div class="box">
       <h4>예약 내용 (1인)</h4>
       <ul>

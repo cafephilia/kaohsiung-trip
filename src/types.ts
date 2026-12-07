@@ -166,6 +166,9 @@ export interface Flight {
   to: { code: string; city: string; time: string }
   duration: string
   meta: string[]
+  /** 체크인·탑승 시간 같은 [항목, 내용] */
+  facts?: [label: string, value: string][]
+  tips?: string[]
 }
 
 export interface TipGroup {
