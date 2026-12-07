@@ -6,6 +6,7 @@ import {
 } from '../data/trip'
 import { packDone, packTotal } from '../packing'
 import { checkKey, openBaggageKey, openPackKey, store } from '../utils'
+import ExchangeCalc from './ExchangeCalc.vue'
 import MapLink from './MapLink.vue'
 import TaxiButton from './TaxiButton.vue'
 import TipGroups from './TipGroups.vue'
@@ -26,9 +27,14 @@ const openBaggage = inject(openBaggageKey, () => {})
     <div class="overline"><span class="day-no">정보</span><span>출발 전에 확인</span></div>
     <h2>여행 정보</h2>
     <ul class="route plain">
-      <li>오프라인</li><li>항공권</li><li>숙소</li><li>준비물</li><li>여행 팁</li><li>앱</li><li>교통</li><li>연락처</li>
+      <li>환율</li><li>오프라인</li><li>항공권</li><li>숙소</li><li>준비물</li><li>여행 팁</li><li>앱</li><li>교통</li><li>연락처</li>
     </ul>
   </section>
+
+  <div class="sec">
+    <h3>환율 계산기</h3>
+    <ExchangeCalc />
+  </div>
 
   <div class="sec">
     <h3>인터넷 없이 보기</h3>

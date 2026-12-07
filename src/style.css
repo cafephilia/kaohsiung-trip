@@ -615,3 +615,25 @@ table.tbl td:last-child { text-align: right; font-weight: 700; font-variant-nume
 .wk-krw { font-weight: 700; font-variant-numeric: tabular-nums; }
 .wk-where { font-size: 11.5px; color: var(--muted); }
 .wk-saving { font-size: 13px; font-weight: 700; color: var(--k-food); }
+
+/* 환율 계산기 */
+.box.fx { display: grid; gap: 10px; }
+.fx-row { display: flex; align-items: center; gap: 12px; background: var(--bg); border-radius: var(--r-md); padding: 10px 14px; }
+.fx-cur { flex: none; width: 64px; display: grid; font-size: 17px; font-weight: 800; color: var(--accent); line-height: 1.2; }
+.fx-cur small { font-size: 11px; font-weight: 600; color: var(--muted); }
+.fx-in {
+  min-width: 0; flex: 1; width: 100%; border: 0; background: transparent; color: var(--ink);
+  font: inherit; font-size: 24px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; outline: none;
+}
+.fx-in::placeholder { color: var(--line); }
+.fx-row:focus-within { box-shadow: 0 0 0 2px var(--accent); }
+.fx-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.fx-rate { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted); }
+.fx-rate b { color: var(--ink); }
+.fx-link { border: 0; background: none; padding: 4px 0; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.fx-edit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+.fx-in.small { flex: none; width: 90px; font-size: 17px; text-align: center; border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; background: var(--bg); }
+.fx-in.small:focus { border-color: var(--accent); }
+.fx-edit .btn { height: 34px; padding: 0 12px; font-size: 13px; }
+.fx-edit .note { flex-basis: 100%; margin: 0; font-size: 12.5px; }
+.fx-foot { margin: 0; font-size: 12.5px; }
