@@ -11,16 +11,21 @@ import MenuButton from './MenuButton.vue'
 const ALL = '전체'
 // 술집뿐 아니라 '한잔하기 좋음' 뱃지가 붙은 식당까지 모아 보는 필터
 const DRINK = '🍺 한잔'
+// 지인이 추천한 곳만 모아 보는 필터
+const FRIEND = '💬 지인 추천'
 const genre = ref(ALL)
 const area = ref(ALL)
 
 const uniq = (xs: string[]) => [ALL, ...new Set(xs)]
-const genres = computed(() => [ALL, DRINK, ...uniq(FOOD_SPOTS.map(s => s.genre)).slice(1)])
+const genres = computed(() => [ALL, DRINK, FRIEND, ...uniq(FOOD_SPOTS.map(s => s.genre)).slice(1)])
 const areas = computed(() => uniq(FOOD_SPOTS.map(s => s.area)))
 
-const matchGenre = (s: FoodSpot) =>
-  genre.value === ALL
-  || (genre.value === DRINK ? s.genre === '술집·바' || s.genre === '러차오' || !!s.badges?.includes('한잔하기 좋음') : s.genre === genre.value)
+const matchGenre = (s: FoodSpot) => {
+  if (genre.value === ALL) return true
+  if (genre.value === FRIEND) return !!s.friendPick
+  if (genre.value === DRINK) return s.genre === '술집·바' || s.genre === '러차오' || !!s.badges?.includes('한잔하기 좋음')
+  return s.genre === genre.value
+}
 
 const spots = computed(() =>
   FOOD_SPOTS.filter(s => matchGenre(s) && (area.value === ALL || s.area === area.value)),
@@ -58,6 +63,7 @@ const spots = computed(() =>
             <span class="kind">{{ s.genre }}</span>
             <span class="dur">{{ s.area }}</span>
             <span v-if="s.userPick" class="pick-pill">내가 고른 곳</span>
+            <span v-if="s.friendPick" class="pick-pill friend">지인 추천</span>
             <span v-if="s.michelin" class="mich-pill">미쉐린</span>
             <span v-if="s.youtuber" class="yt-pill">한국인 추천</span>
             <Badges :badges="s.badges" />

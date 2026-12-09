@@ -642,3 +642,4 @@ table.tbl td:last-child { text-align: right; font-weight: 700; font-variant-nume
 .pass + .box.flight-info { margin-top: -4px; margin-bottom: 14px; }
 dl.facts.wide { grid-template-columns: 84px 1fr; }
 .box ul.flight-tips { margin: 14px 0 0; padding: 11px 14px 11px 30px; font-size: 13.5px; }
+.pick-pill.friend { background: var(--k-stay); }
